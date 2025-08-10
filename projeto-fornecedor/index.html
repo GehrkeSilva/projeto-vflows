@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro de Fornecedor</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container mt-4">
+    <h2>Cadastro de Fornecedor / Produto</h2>
+
+    <form id="formFornecedor">
+      <!-- DADOS DO FORNECEDOR -->
+      <h4>Dados do Fornecedor</h4>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="razaoSocial">Razão Social *</label>
+          <input type="text" id="razaoSocial" class="form-control" required autocomplete="off" />
+        </div>
+        <div class="form-group col-md-6">
+          <label for="nomeFantasia">Nome Fantasia *</label>
+          <input type="text" id="nomeFantasia" class="form-control" required autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="cnpj">CNPJ *</label>
+          <input type="text" id="cnpj" class="form-control" required autocomplete="off" placeholder="00.000.000/0000-00" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="cep">CEP *</label>
+          <input type="text" id="cep" class="form-control" required autocomplete="off" placeholder="00000-000" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="numero">Número</label>
+          <input type="text" id="numero" class="form-control" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="endereco">Endereço *</label>
+        <input type="text" id="endereco" class="form-control" required readonly autocomplete="off" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="complemento">Complemento</label>
+          <input type="text" id="complemento" class="form-control" autocomplete="off" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="bairro">Bairro</label>
+          <input type="text" id="bairro" class="form-control" readonly autocomplete="off" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="cidade">Município</label>
+          <input type="text" id="cidade" class="form-control" readonly autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="estado">Estado</label>
+          <input type="text" id="estado" class="form-control" readonly autocomplete="off" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="inscricaoEstadual">Inscrição Estadual</label>
+          <input type="text" id="inscricaoEstadual" class="form-control" autocomplete="off" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="inscricaoMunicipal">Inscrição Municipal</label>
+          <input type="text" id="inscricaoMunicipal" class="form-control" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-4">
+          <label for="nomeContato">Nome da Pessoa de Contato *</label>
+          <input type="text" id="nomeContato" class="form-control" required autocomplete="off" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="telefone">Telefone *</label>
+          <input type="text" id="telefone" class="form-control" required autocomplete="off" placeholder="(00) 00000-0000" />
+        </div>
+        <div class="form-group col-md-4">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" class="form-control" required autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- PRODUTOS -->
+      <h4 class="mt-4">Produtos</h4>
+      <div id="listaProdutos"></div>
+      <button type="button" id="btnAdicionarProduto" class="btn btn-success btn-block">
+        <i class="bi bi-plus-lg"></i> Adicionar Produto
+      </button>
+
+      <!-- ANEXOS -->
+      <h4 class="mt-4">Anexos</h4>
+      <input type="file" id="inputAnexo" style="display: none" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" />
+      <button type="button" id="btnIncluirAnexo" class="btn btn-primary mb-2">
+        <i class="bi bi-paperclip"></i> Incluir Anexo
+      </button>
+      <table class="table table-bordered" id="tabelaAnexos">
+        <thead class="thead-light">
+          <tr>
+            <th>Documento</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <!-- BOTÃO SALVAR -->
+      <button type="submit" class="btn btn-success mt-3" id="btnSalvar">
+        <i class="bi bi-save"></i> Salvar Fornecedor
+      </button>
+    </form>
+  </div>
+
+  <!-- Modal Loading -->
+  <div class="modal fade" id="modalLoading" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content p-3 text-center">
+        <div class="spinner-border text-primary mb-2"></div>
+        <p>Enviando...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
